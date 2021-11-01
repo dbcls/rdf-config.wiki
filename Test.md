@@ -120,6 +120,10 @@ GROUP BY ?Descriptor ?descriptor_label ?parentDescriptor
 
 # PubChem assay
 
+```sh
+rdf-config --config config/pubchem --sparql test_types              
+```
+
 ```
 # Endpoint: https://integbio.jp/rdf/ncbi/sparql
 PREFIX bao: <http://www.bioassayontology.org/bao#>
