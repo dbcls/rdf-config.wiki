@@ -28,7 +28,6 @@ LIMIT 100
 PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-#SELECT (?Descriptor AS ?mesh) (?TreeNumber AS ?category) (?descriptor_label AS ?label) (COUNT(DISTINCT ?Descriptor) AS ?count)
 SELECT (?TreeNumber AS ?category) (?descriptor_label AS ?label) (COUNT(DISTINCT ?Descriptor) AS ?count)
 FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
 WHERE {
@@ -53,7 +52,6 @@ LIMIT 100
 PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-#SELECT (?Descriptor AS ?mesh) (?TreeNumber AS ?category) (?descriptor_label AS ?label) (COUNT(DISTINCT ?Descriptor) AS ?count)
 SELECT (?TreeNumber AS ?category) (?descriptor_label AS ?label) (COUNT(DISTINCT ?Descriptor) AS ?count)
 FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
 WHERE {
@@ -68,5 +66,4 @@ WHERE {
     FILTER(lang(?descriptor_label) = "en")
 }
 ORDER BY DESC(?count)
-LIMIT 100
 ```
