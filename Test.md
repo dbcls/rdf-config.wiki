@@ -111,8 +111,7 @@ GROUP BY ?Descriptor ?descriptor_label ?parentDescriptor
 
 ```
       leaf: (d.tree_child == undefined ? true : false),
-      parent: (d.parent_mesh_id == undefined ? "root" :
- d.parent_mesh_id.value.replace(idPrefix, ""))
+      parent: (d.parent_mesh_id == undefined ? "root" :  d.parent_mesh_id.value.replace(idPrefix, ""))
 ```
 
 のような処理をしているけど SPARQL だけで leaf を boolean に、parent が空なら root を補完できるとよい（宿題）。
