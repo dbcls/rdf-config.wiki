@@ -1,4 +1,6 @@
 
+# MeSH
+
 ## SPARQL for SPARQList API
 
 ```sh
@@ -116,3 +118,22 @@ GROUP BY ?Descriptor ?descriptor_label ?parentDescriptor
 
 のような処理をしているけど SPARQL だけで leaf を boolean に、parent が空なら root を補完できるとよい（宿題）。
 
+# PubChem assay
+
+```
+# Endpoint: https://integbio.jp/rdf/ncbi/sparql
+PREFIX bao: <http://www.bioassayontology.org/bao#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX sio: <http://semanticscience.org/resource/>
+
+SELECT DISTINCT ?PubChemEndpointClass # ?PubChemEndpoint ?value ?unit
+FROM <http://rdf.integbio.jp/dataset/pubchem>
+WHERE {
+  ?PubChemBioAssay a bao:BAO_0000015 ;
+    bao:BAO_0000209 / obo:OBI_0000299 ?PubChemEndpoint .
+  ?PubChemEndpoint a ?PubChemEndpointClass ;
+    sio:has-value ?value ;
+    sio:has-unit ?unit .
+}
+LIMIT 200
+```
