@@ -80,7 +80,7 @@ ORDER BY DESC(?count)
 PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT (?Descriptor AS ?mesh_id) (?descriptor_label AS ?mesh_label) (?parentDescriptor AS ?parent_mesh_id) (SAMPLE(?child) AS ?not_leaf)
+SELECT DISTINCT (?Descriptor AS ?mesh_id) (?descriptor_label AS ?mesh_label) (?parentDescriptor AS ?parent_mesh_id) (SAMPLE(?child) AS ?tree_child)
 FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
 WHERE {
     ?Descriptor a meshv:TopicalDescriptor ;
@@ -99,3 +99,14 @@ WHERE {
 }
 GROUP BY ?Descriptor ?descriptor_label ?parentDescriptor
 ```
+
+このあと JS で
+
+```
+      leaf: (d.tree_child == undefined ? true : false),
+      parent: (d.parent_mesh_id == undefined ? "root" :
+ d.parent_mesh_id.value.replace(idPrefix, ""))
+```
+
+のような処理をしているけど SPARQL だけで leaf を boolean に、parent が空なら root を補完できるとよい（宿題）。
+
