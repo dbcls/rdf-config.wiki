@@ -37,8 +37,12 @@ WHERE {
         meshv:treeNumber/meshv:parentTreeNumber* ?TreeNumber ;
         rdfs:label ?descriptor_label .
     ?TreeNumber a meshv:TreeNumber .
+    MINUS {
+        ?TreeNumber meshv:parentTreeNumber ?parent .
+    }
     FILTER (CONTAINS(STR(?TreeNumber),"mesh/C"))
     FILTER(lang(?descriptor_label) = "en")
 }
 ORDER BY DESC(?count)
+LIMIT 100
 ```
