@@ -75,9 +75,7 @@ ORDER BY DESC(?count)
 
 ```
 # Endpoint: https://integbio.jp/togosite/sparql
-# Description: SPARQL for https://integbio.jp/togosite/sparqlist/disease_diseases_mesh
-# node -> TreeNumber
-# mesh -> Descriptor
+# Description: SPARQL for https://togodx.integbio.jp/sparqlist/disease_diseases_mesh
 
 PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
