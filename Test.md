@@ -342,3 +342,36 @@ bao:BAO_0002886	"Conc @ Max Fold Increase"@en
 bao:BAO_0002887	"Concentration @ Maximum % Inhibition"@en
 bao:BAO_0003036	"ED50"@en
 ```
+
+```sh
+sort | uniq -c
+```
+
+```
+   1 bao:BAO_0000477
+   1 bao:BAO_0002117
+   1 bao:BAO_0002862
+   1 bao:BAO_0002877
+   1 bao:BAO_0002878
+   1 bao:BAO_0002879
+   1 bao:BAO_0002880
+   1 bao:BAO_0002881
+   1 bao:BAO_0002882
+   1 bao:BAO_0002883
+   1 bao:BAO_0002886
+   1 bao:BAO_0002887
+   1 bao:BAO_0003036
+   2 bao:BAO_0002884
+   3 bao:BAO_0000187
+   3 bao:BAO_0000189
+   3 bao:BAO_0000194
+   4 bao:BAO_0002145
+   5 bao:BAO_0000034
+   5 bao:BAO_0000186
+   5 bao:BAO_0000188
+   5 bao:BAO_0000192
+   5 bao:BAO_0002146
+   8 bao:BAO_0002144
+  12 bao:BAO_0000190
+  81 bao:BAO_0002162
+```
