@@ -80,7 +80,11 @@ ORDER BY DESC(?count)
 PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT (?Descriptor AS ?mesh_id) (?descriptor_label AS ?mesh_label) (?parentDescriptor AS ?parent_mesh_id) (SAMPLE(?child) AS ?tree_child)
+SELECT DISTINCT
+    (?Descriptor AS ?mesh_id)　　　　　　　　　　　　　　　　　　　　　　　　　　　　　 # 本人
+    (?descriptor_label AS ?mesh_label)　　　　　　　　　　　　# ラベル
+    (?parentDescriptor AS ?parent_mesh_id)  # 親
+    (SAMPLE(?child) AS ?tree_child)         # leafフラグ
 FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
 WHERE {
     ?Descriptor a meshv:TopicalDescriptor ;
