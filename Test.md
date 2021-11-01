@@ -167,3 +167,178 @@ bao:BAO_0002886
 bao:BAO_0002887
 bao:BAO_0003036
 ```
+
+```
+PREFIX bao: <http://www.bioassayontology.org/bao#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX sio: <http://semanticscience.org/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?PubChemEndpointClass ?label # ?PubChemEndpoint ?value ?unit
+FROM <http://rdf.integbio.jp/dataset/pubchem>
+WHERE {
+        ?PubChemBioAssay a bao:BAO_0000015 ;
+            bao:BAO_0000209 / obo:OBI_0000299 ?PubChemEndpoint .
+        ?PubChemEndpoint a ?PubChemEndpointClass ;
+            rdfs:label ?label .
+}
+LIMIT 200
+```
+
+```
+PubChemEndpointClass	label
+bao:BAO_0000034	"Average Kd"@en
+bao:BAO_0000034	"IC50"@en
+bao:BAO_0000034	"Kd (FL)"@en
+bao:BAO_0000034	"Kd"@en
+bao:BAO_0000034	"Ki"@en
+bao:BAO_0000186	"AC50"@en
+bao:BAO_0000186	"AC_50_uM"@en
+bao:BAO_0000186	"POTENCY_uM"@en
+bao:BAO_0000186	"Potency"@en
+bao:BAO_0000186	"XC50_3D7"@en
+bao:BAO_0000187	"CC50"@en
+bao:BAO_0000187	"EC50"@en
+bao:BAO_0000187	"IC50"@en
+bao:BAO_0000188	"CC50"@en
+bao:BAO_0000188	"EC50"@en
+bao:BAO_0000188	"EC90"@en
+bao:BAO_0000188	"IC50"@en
+bao:BAO_0000188	"Ki"@en
+bao:BAO_0000189	"GI50"@en
+bao:BAO_0000189	"IC50"@en
+bao:BAO_0000189	"LC50"@en
+bao:BAO_0000190	"64"@en
+bao:BAO_0000190	"CC50"@en
+bao:BAO_0000190	"EC50"@en
+bao:BAO_0000190	"GI50"@en
+bao:BAO_0000190	"IC50"@en
+bao:BAO_0000190	"IC80"@en
+bao:BAO_0000190	"Imax"@en
+bao:BAO_0000190	"Kd"@en
+bao:BAO_0000190	"Ki "@en
+bao:BAO_0000190	"Ki"@en
+bao:BAO_0000190	"LC50"@en
+bao:BAO_0000190	"TGI"@en
+bao:BAO_0000192	"EC50"@en
+bao:BAO_0000192	"IC50"@en
+bao:BAO_0000192	"KI_MICROM"@en
+bao:BAO_0000192	"Kd"@en
+bao:BAO_0000192	"Ki"@en
+bao:BAO_0000194	"IC50"@en
+bao:BAO_0000194	"LC50"@en
+bao:BAO_0000194	"TGI"@en
+bao:BAO_0000477	"Km"@en
+bao:BAO_0002117	"LD50"@en
+bao:BAO_0002144	"Active Concentration IC90"@en
+bao:BAO_0002144	"ActiveConcentrationIC90"@en
+bao:BAO_0002144	"Active_Concentration_IC90"@en
+bao:BAO_0002144	"Average IC90"@en
+bao:BAO_0002144	"Avg IC90"@en
+bao:BAO_0002144	"IC90"@en
+bao:BAO_0002144	"LogCFU_IC90"@en
+bao:BAO_0002144	"StarvMIC_IC90"@en
+bao:BAO_0002145	"GI50"@en
+bao:BAO_0002145	"IC50"@en
+bao:BAO_0002145	"LC50"@en
+bao:BAO_0002145	"TGI"@en
+bao:BAO_0002146	"MIC [4 fold reduction]"@en
+bao:BAO_0002146	"MIC"@en
+bao:BAO_0002146	"MIC_EC_37"@en
+bao:BAO_0002146	"MIC_YP_37"@en
+bao:BAO_0002146	"Mean MIC"@en
+bao:BAO_0002162	"2nd Test Concentration"@en
+bao:BAO_0002162	"AC200"@en
+bao:BAO_0002162	"AC90_uM"@en
+bao:BAO_0002162	"ACTIVE_CONCENTRATION_(uM)"@en
+bao:BAO_0002162	"AbsAC0.39_uM"@en
+bao:BAO_0002162	"AbsAC0.47_uM"@en
+bao:BAO_0002162	"AbsAC0.54_uM"@en
+bao:BAO_0002162	"AbsAC1_uM"@en
+bao:BAO_0002162	"AbsAC200_uM"@en
+bao:BAO_0002162	"AbsAC30_uM"@en
+bao:BAO_0002162	"AbsAC90_uM"@en
+bao:BAO_0002162	"Ac50"@en
+bao:BAO_0002162	"Active Concentration"@en
+bao:BAO_0002162	"Activity at 9.921 uM"@en
+bao:BAO_0002162	"Activity"@en
+bao:BAO_0002162	"Agonism inflection point"@en
+bao:BAO_0002162	"Average Kd"@en
+bao:BAO_0002162	"Average_Ki_uM"@en
+bao:BAO_0002162	"CC20"@en
+bao:BAO_0002162	"CMC"@en
+bao:BAO_0002162	"CO2"@en
+bao:BAO_0002162	"CRC/CRC0 at 12.5 microM_mean"@en
+bao:BAO_0002162	"CRC/CRC0 at 50 microM_mean"@en
+bao:BAO_0002162	"Cell Proliferation EC50"@en
+bao:BAO_0002162	"Cell Proliferation EC70"@en
+bao:BAO_0002162	"Cell Proliferation IC50"@en
+bao:BAO_0002162	"Cmax"@en
+bao:BAO_0002162	"Compound_Concentration"@en
+bao:BAO_0002162	"Cp"@en
+bao:BAO_0002162	"DC50"@en
+bao:BAO_0002162	"Drug uptake"@en
+bao:BAO_0002162	"Drug uptake(free)"@en
+bao:BAO_0002162	"EC"@en
+bao:BAO_0002162	"EC200"@en
+bao:BAO_0002162	"EC50"@en
+bao:BAO_0002162	"EC90"@en
+bao:BAO_0002162	"HC10"@en
+bao:BAO_0002162	"HEPG2TOX ASSAY - CC50"@en
+bao:BAO_0002162	"HEPG2TOX ASSAY - CC90"@en
+bao:BAO_0002162	"IC25"@en
+bao:BAO_0002162	"IC30"@en
+bao:BAO_0002162	"IC50"@en
+bao:BAO_0002162	"IC80"@en
+bao:BAO_0002162	"IC90_uM"@en
+bao:BAO_0002162	"ID50"@en
+bao:BAO_0002162	"INH"@en
+bao:BAO_0002162	"Imax"@en
+bao:BAO_0002162	"Inhibition"@en
+bao:BAO_0002162	"K"@en
+bao:BAO_0002162	"K1/2"@en
+bao:BAO_0002162	"KDss"@en
+bao:BAO_0002162	"Kact"@en
+bao:BAO_0002162	"Kb"@en
+bao:BAO_0002162	"Kd apparent"@en
+bao:BAO_0002162	"Kd for PAK2"@en
+bao:BAO_0002162	"Kd"@en
+bao:BAO_0002162	"Ki "@en
+bao:BAO_0002162	"Ki1"@en
+bao:BAO_0002162	"Ki2"@en
+bao:BAO_0002162	"Ki_uM"@en
+bao:BAO_0002162	"Kr"@en
+bao:BAO_0002162	"LUCIFERASE EXPRESSION CONTROL - IC50"@en
+bao:BAO_0002162	"LUCIFERASE EXPRESSION CONTROL - IC90"@en
+bao:BAO_0002162	"LUCIFERASE INFECTION ASSAY - IC50"@en
+bao:BAO_0002162	"LUCIFERASE INFECTION ASSAY - IC90"@en
+bao:BAO_0002162	"LogChange"@en
+bao:BAO_0002162	"MEC"@en
+bao:BAO_0002162	"MEC1.5"@en
+bao:BAO_0002162	"MEC2.0"@en
+bao:BAO_0002162	"MIC90"@en
+bao:BAO_0002162	"Max_Activity_Concentration_uM "@en
+bao:BAO_0002162	"Max_Concentration(uM) "@en
+bao:BAO_0002162	"Potentiation inflection point"@en
+bao:BAO_0002162	"Solubility"@en
+bao:BAO_0002162	"TC50 "@en
+bao:BAO_0002162	"TC50 (2% Serum) "@en
+bao:BAO_0002162	"TC50 (5% Serum) "@en
+bao:BAO_0002162	"TC50 (5% Serum)"@en
+bao:BAO_0002162	"TD100"@en
+bao:BAO_0002162	"TD50 (microM)"@en
+bao:BAO_0002162	"Toxicity"@en
+bao:BAO_0002862	"5h_period"@en
+bao:BAO_0002877	"AbsAC1000_uM"@en
+bao:BAO_0002878	"AbsAC10_uM"@en
+bao:BAO_0002879	"AbsAC26_uM"@en
+bao:BAO_0002880	"AbsAC35_uM"@en
+bao:BAO_0002881	"AbsAC40_uM"@en
+bao:BAO_0002882	"AbsAC500_uM"@en
+bao:BAO_0002883	"ECMax"@en
+bao:BAO_0002884	"Max_Activity_Conc_uM"@en
+bao:BAO_0002884	"Max_Delta_Tm_Conc_uM"@en
+bao:BAO_0002886	"Conc @ Max Fold Increase"@en
+bao:BAO_0002887	"Concentration @ Maximum % Inhibition"@en
+bao:BAO_0003036	"ED50"@en
+```
