@@ -1,4 +1,5 @@
 
+## SPARQL for SPARQList API
 
 ```sh
 rdf-config --config config/mesh --sparql togodx:integbio
@@ -57,13 +58,46 @@ FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
 WHERE {
     ?Descriptor a meshv:TopicalDescriptor ;
         meshv:treeNumber/meshv:parentTreeNumber* ?TreeNumber ;
-    ?TreeNumber a meshv:TreeNumber ;
-        ^meshv:treeNumber/rdfs:label ?descriptor_label .
     MINUS {
         ?TreeNumber meshv:parentTreeNumber ?parent .
     }
+    ?TreeNumber a meshv:TreeNumber ;
+        ^meshv:treeNumber/rdfs:label ?descriptor_label .
     FILTER (contains(str(?TreeNumber), "mesh/C"))
     FILTER (lang(?descriptor_label) = "en")
 }
 ORDER BY DESC(?count)
+```
+
+あと、中間階層の ID を受け取って集計するなど要改訂
+
+## SPARQL for TogoDX dump
+
+```
+# Endpoint: https://integbio.jp/togosite/sparql
+# Description: SPARQL for https://integbio.jp/togosite/sparqlist/disease_diseases_mesh
+# node -> TreeNumber
+# mesh -> Descriptor
+
+PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT (?Descriptor AS ?mesh_id) (?descriptor_label AS ?mesh_label) (?parentDescriptor AS ?parent_mesh_id) (SAMPLE(?child) AS ?not_leaf)
+FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
+WHERE {
+    ?Descriptor a meshv:TopicalDescriptor ;
+        meshv:treeNumber ?TreeNumber ;
+        rdfs:label ?descriptor_label .
+    ?TreeNumber a meshv:TreeNumber .
+    OPTIONAL {
+        ?TreeNumber meshv:parentTreeNumber ?parent .
+        ?parentDescriptor meshv:treeNumber ?parent .
+    }
+    OPTIONAL {
+        ?child meshv:parentTreeNumber ?TreeNumber.
+    }
+    FILTER (contains(str(?TreeNumber), "mesh/C"))
+    FILTER (lang(?descriptor_label) = "en")
+}
+GROUP BY ?Descriptor ?descriptor_label ?parentDescriptor
 ```
