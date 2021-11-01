@@ -62,8 +62,8 @@ WHERE {
     MINUS {
         ?TreeNumber meshv:parentTreeNumber ?parent .
     }
-    FILTER (CONTAINS(STR(?TreeNumber),"mesh/C"))
-    FILTER(lang(?descriptor_label) = "en")
+    FILTER (contains(str(?TreeNumber), "mesh/C"))
+    FILTER (lang(?descriptor_label) = "en")
 }
 ORDER BY DESC(?count)
 ```
