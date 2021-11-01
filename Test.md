@@ -53,7 +53,10 @@ LIMIT 100
 PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT (?TreeNumber AS ?category) (?descriptor_label AS ?label) (COUNT(DISTINCT ?Descriptor) AS ?count)
+SELECT
+    (?TreeNumber AS ?category)
+    (?descriptor_label AS ?label)
+    (COUNT(DISTINCT ?Descriptor) AS ?count)
 FROM <http://rdf.integbio.jp/dataset/togosite/mesh>
 WHERE {
     ?Descriptor a meshv:TopicalDescriptor ;
